@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sayang ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #8b001c 0%, #3d000c 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animasi Hati Melayang di Latar Belakang */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            color: rgba(255, 105, 135, 0.4);
+            animation: floatUp 8s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Container Utama */
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 90%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 182, 193, 0.3);
+            border-radius: 25px;
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Pengaturan Slide */
+        .slide {
+            display: none;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1.script-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: #ffb3c1;
+            text-shadow: 0 4px 15px rgba(255, 77, 109, 0.6);
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: #ffccd5;
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #ffe5ec;
+            margin-bottom: 20px;
+        }
+
+        /* Tombol */
+        .btn {
+            background: linear-gradient(45deg, #ff4d6d, #c9184a);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(201, 24, 74, 0.5);
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(255, 77, 109, 0.8);
+        }
+
+        /* Ikon Kado & Animasi */
+        .gift-icon {
+            font-size: 5rem;
+            margin: 15px 0;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        /* Input Kode */
+        input[type="text"] {
+            width: 85%;
+            padding: 12px 15px;
+            border-radius: 15px;
+            border: 2px solid #ff758f;
+            background: rgba(255, 255, 255, 0.9);
+            color: #590d22;
+            font-size: 1rem;
+            text-align: center;
+            font-weight: 600;
+            outline: none;
+            margin-bottom: 10px;
+        }
+
+        input[type="text"]::placeholder {
+            color: #a4133c;
+            font-weight: 400;
+        }
+
+        .error-msg {
+            color: #ffccd5;
+            background: rgba(255, 0, 51, 0.3);
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            display: none;
+            margin-bottom: 10px;
+        }
+
+        /* 3 Kotak Kado di Slide 3 */
+        .gifts-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .gift-box {
+            background: linear-gradient(135deg, #a4133c, #590d22);
+            border: 2px solid #ff758f;
+            border-radius: 18px;
+            padding: 20px 10px;
+            cursor: pointer;
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .gift-box:hover {
+            transform: translateY(-5px);
+            background: linear-gradient(135deg, #c9184a, #800f2f);
+        }
+
+        .gift-box.opened {
+            border-color: #ffd166;
+            box-shadow: 0 0 15px rgba(255, 209, 102, 0.5);
+        }
+
+        .gift-box span {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .gift-box small {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #ffb3c1;
+        }
+
+        /* Area Pesan Isi Kado */
+        .gift-message-box {
+            background: rgba(89, 13, 34, 0.8);
+            border: 1px dashed #ffb3c1;
+            border-radius: 15px;
+            padding: 18px;
+            margin-top: 15px;
+            min-height: 110px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .gift-message-box h3 {
+            color: #ffd166;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .gift-message-box p {
+            margin-bottom: 0;
+            font-size: 0.92rem;
+        }
+
+        /* Indikator Halaman */
+        .step-indicator {
+            margin-top: 25px;
+            font-size: 0.75rem;
+            color: rgba(255, 204, 213, 0.6);
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <div class="container">
+        <!-- SLIDE 1: PEMBUKAAN -->
+        <div class="slide active" id="slide1">
+            <div class="gift-icon">❤️</div>
+            <h1 class="script-title">Happy Birthday Sayang</h1>
+            <p>Hari ini adalah hari yang sangat spesial karena seseorang yang paling berarti di hidupku lahir ke dunia. Aku punya kejutan kecil buat kamu...</p>
+            <button class="btn" onclick="nextSlide(2)">Buka Hadiahmu ✨</button>
+            <div class="step-indicator">1 / 4</div>
+        </div>
+
+        <!-- SLIDE 2: BUKA KADO DENGAN KODE JADIAN -->
+        <div class="slide" id="slide2">
+            <div class="gift-icon">🎁</div>
+            <h2>Kado Spesial Terkunci</h2>
+            <p>Untuk membuka isi kado di dalamnya, masukkan dulu tanggal jadian kita ya sayang:</p>
+            
+            <input type="text" id="passcode" placeholder="Contoh: 5 September 2026">
+            <div class="error-msg" id="errorMsg">Ups, kodenya salah sayang! Coba ingat lagi tanggal jadian kita ❤️</div>
+            
+            <br>
+            <button class="btn" onclick="checkCode()">Buka Gembok Kado 🔓</button>
+            <div class="step-indicator">2 / 4</div>
+        </div>
+
+        <!-- SLIDE 3: 3 ISI KADO -->
+        <div class="slide" id="slide3">
+            <h2>Yeay! Kado Terbuka 🎉</h2>
+            <p>Ada 3 kotak kado buat kamu. Klik satu per satu dari kiri ke kanan ya!</p>
+
+            <div class="gifts-grid">
+                <div class="gift-box" id="box1" onclick="openGift(1)">
+                    <span>🎁</span>
+                    <small>Kado 1</small>
+                </div>
+                <div class="gift-box" id="box2" onclick="openGift(2)">
+                    <span>💝</span>
+                    <small>Kado 2</small>
+                </div>
+                <div class="gift-box" id="box3" onclick="openGift(3)">
+                    <span>✨</span>
+                    <small>Kado 3</small>
+                </div>
+            </div>
+
+            <div class="gift-message-box" id="giftDisplay">
+                <p style="color: #ffb3c1; font-style: italic;">Klik salah satu kotak kado di atas untuk melihat isinya...</p>
+            </div>
+
+            <button class="btn" id="toSlide4Btn" style="display: none;" onclick="nextSlide(4)">Lanjut ke Penutup ❤️</button>
+            <div class="step-indicator">3 / 4</div>
+        </div>
+
+        <!-- SLIDE 4: PENUTUP -->
+        <div class="slide" id="slide4">
+            <div class="gift-icon">🎂</div>
+            <h1 class="script-title">Once Again, Happy Birthday!</h1>
+            <p>Terima kasih sudah selalu ada dan menjadi bagian terindah dalam hariku. Semoga tahun ini membawa kebahagiaan tanpa batas buat kamu.</p>
+            <p style="font-weight: 600; color: #ffb3c1;">I Love You So Much! ❤️🥂</p>
+            <button class="btn" onclick="nextSlide(1)">Ulangi dari Awal 🔄</button>
+            <div class="step-indicator">4 / 4</div>
+        </div>
+    </div>
+
+    <script>
+        // Membuat animasi hati melayang
+        const heartsBg = document.getElementById('heartsBg');
+        const heartSymbols = ['❤️', '💖', '💕', '🌹', '✨'];
+        
+        for (let i = 0; i < 20; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 15 + 12) + 'px';
+            heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heartsBg.appendChild(heart);
+        }
+
+        // Navigasi antar slide
+        function nextSlide(slideNumber) {
+            document.querySelectorAll('.slide').forEach(slide => {
+                slide.classList.remove('active');
+            });
+            document.getElementById('slide' + slideNumber).classList.add('active');
+        }
+
+        // Cek kode tanggal jadian (5 September 2026)
+        function checkCode() {
+            const input = document.getElementById('passcode').value.trim().toLowerCase();
+            const errorMsg = document.getElementById('errorMsg');
+            
+            // Mendukung beberapa variasi penulisan tanggal 5 September 2026
+            const validCodes = [
+                '5 september 2026',
+                '05 september 2026',
+                '5-9-2026',
+                '05-09-2026',
+                '5/9/2026',
+                '05/09/2026',
+                '05092026',
+                '5092026'
+            ];
+
+            if (validCodes.includes(input)) {
+                errorMsg.style.display = 'none';
+                nextSlide(3);
+            } else {
+                errorMsg.style.display = 'block';
+            }
+        }
+
+        // Tekan Enter untuk submit kode
+        document.getElementById('passcode').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkCode();
+            }
+        });
+
+        // Melacak kado yang sudah dibuka
+        let openedGifts = { 1: false, 2: false, 3: false };
+
+        function openGift(giftNum) {
+            const display = document.getElementById('giftDisplay');
+            const box = document.getElementById('box' + giftNum);
+            
+            box.classList.add('opened');
+            openedGifts[giftNum] = true;
+
+            if (giftNum === 1) {
+                display.innerHTML = `
+                    <h3>🤲 Doa Terbaik Untukmu</h3>
+                    <p>Selamat ulang tahun sayang. Semoga kamu selalu diberikan kesehatan, panjang umur, dilancarkan segala urusan dan rezekinya, serta semua impian yang kamu semogakan segera terwujud. Aamiin.</p>
+                `;
+            } else if (giftNum === 2) {
+                display.innerHTML = `
+                    <h3>💌 Pesan Kecil Dariku</h3>
+                    <p>Terima kasih sudah jadi alasan aku tersenyum setiap hari. Tetap jadi pribadi yang baik, sabar, dan ceria seperti yang aku kenal ya. Aku bangga banget punya kamu!</p>
+                `;
+            } else if (giftNum === 3) {
+                display.innerHTML = `
+                    <h3>🎁 Kejutan Selanjutnya...</h3>
+                    <p style="font-weight: 600; color: #ffd166;">"Tunggu kado dari aku selanjutnya ya, see u! ❤️"</p>
+                `;
+            }
+
+            // Munculkan tombol lanjut jika semua kado sudah diklik
+            if (openedGifts[1] && openedGifts[2] && openedGifts[3]) {
+                document.getElementById('toSlide4Btn').style.display = 'inline-block';
+            }
+        }
+    </script>
+</body>
+</html>
